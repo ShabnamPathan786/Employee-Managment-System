@@ -1,0 +1,104 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, rgb(193, 233, 233), rgb(213, 243, 243));
+    color: rgb(8, 0, 0);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    padding: 15px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    /* FIXED: Changed from 1000 to 40 */
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 20px;
+    color: #027074;
+    letter-spacing: 0.5px;
+}
+
+.nav-Links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-Links a {
+    text-decoration: none;
+    color: #027074;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+.nav-Links a:hover {
+    transform: translateY(-2px);
+    background-color: rgba(193, 233, 233, 0.5);
+    color: #035d5f;
+}
+
+.auth-btn {
+    display: flex;
+    gap: 12px;
+}
+
+.sign-btn,
+.login-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sign-btn {
+    background-color: rgb(248, 211, 211);
+    color: #c62828;
+}
+
+.sign-btn:hover {
+    transform: translateY(-2px);
+    background-color: #ffcdd2;
+    box-shadow: 0 4px 12px rgba(198, 40, 40, 0.3);
+}
+
+.login-btn {
+    background-color: rgb(193, 233, 233);
+    color: #027074;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    background-color: rgb(173, 213, 213);
+    box-shadow: 0 4px 12px rgba(2, 112, 116, 0.3);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+
+    .nav-Links {
+        gap: 15px;
+    }
+
+    .nav-Links a {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+
+    .sign-btn,
+    .login-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}

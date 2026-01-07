@@ -1,0 +1,10 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  /* Added for better layout control */
+}
+
+.content {
+  min-height: calc(100vh - 60px);
+}
