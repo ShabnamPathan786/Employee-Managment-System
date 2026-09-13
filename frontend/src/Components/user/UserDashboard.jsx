@@ -18,7 +18,8 @@ const UserDashboard = () => {
     const fetchStats = async () => {
         try {
             const response = await api.get('/employees');
-            setStats({ totalEmployees: response.data.length });
+            const total = response.data?.totalElements ?? (Array.isArray(response.data) ? response.data.length : 0);
+            setStats({ totalEmployees: total });
         } catch (error) {
             console.error('Error fetching stats:', error);
         } finally {

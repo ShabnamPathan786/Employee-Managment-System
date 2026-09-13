@@ -1,6 +1,7 @@
 package com.shabnam.employee.controller;
 
 import com.shabnam.employee.entity.EmployeeEntity;
+import com.shabnam.employee.request_response.PageResponse;
 import com.shabnam.employee.service.EmployeeService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,12 +15,28 @@ import java.util.List;
 @RestController
 @RequestMapping("/api")
 public class EmployeeController {
+
     @Autowired
     private EmployeeService service;
 
-    // All authenticated users can VIEW employees
+    // Paginated & Filtered Employee List (Default endpoint)
     @PreAuthorize("hasAnyRole('ADMIN', 'USER', 'HR', 'MANAGER')")
     @GetMapping("/employees")
+    public ResponseEntity<PageResponse<EmployeeEntity>> getEmployees(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String sortDir,
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false) String department
+    ) {
+        PageResponse<EmployeeEntity> response = service.getEmployeesPaginated(page, size, sortBy, sortDir, search, department);
+        return ResponseEntity.ok(response);
+    }
+
+    // Unpaginated list for legacy/export use
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER', 'HR', 'MANAGER')")
+    @GetMapping("/employees/all")
     public List<EmployeeEntity> getAll() {
         return service.getAllEmployee();
     }

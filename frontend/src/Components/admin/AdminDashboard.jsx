@@ -21,12 +21,10 @@ const AdminDashboard = () => {
     const fetchStats = async () => {
         try {
             const response = await api.get('/employees');
+            const total = response.data?.totalElements ?? (Array.isArray(response.data) ? response.data.length : 0);
             setStats({
-                totalEmployees: response.data.length,
-                recentlyAdded: response.data.filter(emp => {
-                    // same logic as before
-                    return true;
-                }).length,
+                totalEmployees: total,
+                recentlyAdded: total,
             });
         } catch (error) {
             console.error('Error fetching stats:', error);

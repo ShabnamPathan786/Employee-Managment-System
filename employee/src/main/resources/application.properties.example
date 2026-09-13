@@ -1,0 +1,19 @@
+spring.application.name=employee
+spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/employee?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME:root}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD:your_mysql_password}
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
+
+app.access-code.hr=${APP_ACCESS_CODE_HR:HR2024SECRET}
+app.access-code.manager=${APP_ACCESS_CODE_MGR:MGR2024SECRET}
+
+server.port=${PORT:8080}
+
+# JWT Configuration
+app.jwt.secret=${APP_JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+app.jwt.access-token-expiration-ms=${APP_JWT_ACCESS_EXP:900000}
+app.jwt.refresh-token-expiration-ms=${APP_JWT_REFRESH_EXP:604800000}

@@ -53,7 +53,9 @@ const Login = ({ onClose }) => {
         setLoading(false);
         return;
       }
-      login(result.data.token)
+      const token = result.data.accessToken || result.data.token;
+      const refreshToken = result.data.refreshToken;
+      login(token, refreshToken);
       setSuccess("Login successful! Redirecting...");
       console.log(result.data);
       

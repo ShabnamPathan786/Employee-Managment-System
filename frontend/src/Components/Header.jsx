@@ -11,8 +11,8 @@ function Header() {
   const [showSignForm, setShowSignForm] = useState(false);
   const [showLoginForm, setShowLoginForm] = useState(false);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate('/');
   };
 

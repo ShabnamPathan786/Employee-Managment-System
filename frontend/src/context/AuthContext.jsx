@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { jwtDecode } from 'jwt-decode';
+import axios from 'axios';
 
 const AuthContext = createContext();
 
@@ -21,6 +22,7 @@ export const AuthProvider = ({ children }) => {
 
     const checkAuth = () => {
         const token = localStorage.getItem('token');
+        const refreshToken = localStorage.getItem('refreshToken');
 
         if (!token) {
             setLoading(false);
@@ -30,8 +32,8 @@ export const AuthProvider = ({ children }) => {
         try {
             const decoded = jwtDecode(token);
 
-            // Check if token is expired
-            if (decoded.exp * 1000 < Date.now()) {
+            // If access token is expired but refresh token exists, we keep user info and let axios interceptor refresh it on next request
+            if (decoded.exp * 1000 < Date.now() && !refreshToken) {
                 logout();
                 setLoading(false);
                 return;
@@ -43,15 +45,18 @@ export const AuthProvider = ({ children }) => {
                 token: token
             });
         } catch (error) {
-            console.error("Invalid token", error);
+            console.error("Invalid token during checkAuth", error);
             logout();
         } finally {
             setLoading(false);
         }
     };
 
-    const login = (token) => {
+    const login = (token, refreshToken) => {
         localStorage.setItem('token', token);
+        if (refreshToken) {
+            localStorage.setItem('refreshToken', refreshToken);
+        }
 
         try {
             const decoded = jwtDecode(token);
@@ -65,9 +70,22 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
-    const logout = () => {
-        localStorage.removeItem('token');
-        setUser(null);
+    const logout = async () => {
+        const currentUsername = user?.username;
+        try {
+            if (currentUsername) {
+                await axios.post(
+                    `${import.meta.env.VITE_API_URL || "http://localhost:8080/api"}/auth/logout`,
+                    { username: currentUsername }
+                );
+            }
+        } catch (err) {
+            console.warn("Error calling backend logout:", err);
+        } finally {
+            localStorage.removeItem('token');
+            localStorage.removeItem('refreshToken');
+            setUser(null);
+        }
     };
 
     const hasRole = (roles) => {
